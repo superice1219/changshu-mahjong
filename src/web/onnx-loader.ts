@@ -27,10 +27,39 @@ export function loadBrowserOnnxSession(
 
       const ort = await import('onnxruntime-web');
       ort.env.wasm.numThreads = 1;
-      const session = await ort.InferenceSession.create(modelUrl, {
-        executionProviders: ['wasm'],
-        graphOptimizationLevel: 'all',
-      });
+
+      const isLocalDev =
+        typeof window !== 'undefined' &&
+        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+      const ortVer = ort.env.versions?.web || '1.31.1';
+      const cdnCandidates = isLocalDev
+        ? [undefined]
+        : [
+            `https://cdn.jsdmirror.com/npm/onnxruntime-web@${ortVer}/dist/`,
+            `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ortVer}/dist/`,
+          ];
+
+      let session: Awaited<ReturnType<typeof ort.InferenceSession.create>> | null = null;
+      let lastErr: unknown = null;
+      for (const wasmPath of cdnCandidates) {
+        try {
+          if (wasmPath) {
+            ort.env.wasm.wasmPaths = wasmPath;
+          }
+          session = await ort.InferenceSession.create(modelUrl, {
+            executionProviders: ['wasm'],
+            graphOptimizationLevel: 'all',
+          });
+          break;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      if (!session) {
+        throw lastErr ?? new Error('Failed to create ONNX session');
+      }
 
       return {
         async runPolicy(
