@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>常熟麻将 3D — 江南青瓷牌桌</title>
+    <script type="module" crossorigin src="./assets/index-IAXJ8GPX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CqNtp6ez.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Three.js 3D Canvas Container -->
+      <div id="canvas-container"></div>
+
+      <!-- Top Bar HUD -->
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-seal">常</span>
+          <div class="brand-text">
+            <h1>常熟麻将</h1>
+            <span class="brand-sub" id="brand-ai-status">RuleBased AI · 3D 牌桌</span>
+          </div>
+        </div>
+
+        <div class="status-pills">
+          <div class="pill" id="match-progress-pill">待开局</div>
+          <div class="pill" id="wall-count-pill">余牌 <strong>--</strong></div>
+          <div class="pill" id="rule-summary-pill">允许吃 · 3花冲 · 30花封顶</div>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-btn" id="btn-sound" title="开关音效">🔊</button>
+          <button class="primary-btn small" id="btn-open-config">规则 / 新局</button>
+        </div>
+      </header>
+
+      <!-- ChengBao Warning Banner -->
+      <div class="chengbao-hud" id="chengbao-hud"></div>
+
+      <!-- 4 Seat Badges -->
+      <div class="seat-badge seat-0" id="seat-badge-0"></div>
+      <div class="seat-badge seat-1" id="seat-badge-1"></div>
+      <div class="seat-badge seat-2" id="seat-badge-2"></div>
+      <div class="seat-badge seat-3" id="seat-badge-3"></div>
+
+      <!-- Calligraphy Action VFX Overlay -->
+      <div class="vfx-layer" id="vfx-layer"></div>
+
+      <!-- Human Interactive Action Bar (吃/碰/杠/胡/过) -->
+      <div class="action-bar hidden" id="action-bar"></div>
+
+      <!-- Tenpai / Waiting-Tile Hint Panel -->
+      <div class="tenpai-panel hidden" id="tenpai-panel"></div>
+
+      <!-- Subtle Turn Hint -->
+      <div class="turn-hint hidden" id="turn-hint">双击或向上滑动手牌出牌</div>
+
+      <!-- Room Setup Modal -->
+      <div class="modal-backdrop hidden" id="config-modal">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h2>常熟麻将 · 对局设置</h2>
+            <p>1 名真人玩家（南家）对战 3 名四档难度 AI</p>
+          </div>
+          <div class="modal-body">
+            <label class="form-row">
+              <span>AI 难度档位</span>
+              <select id="cfg-ai-difficulty">
+                <option value="casual">入门（休闲娱乐 · 基础做牌）</option>
+                <option value="normal">普通（常规牌友 · 轻度防守）</option>
+                <option value="hard" selected>困难（高阶规则 / ONNX 神经网络）</option>
+                <option value="master">大师（精确算花 EV + 读牌防炮 + 神经融合）</option>
+              </select>
+            </label>
+
+            <label class="form-row">
+              <span>对局将数（1将 = 4圈）</span>
+              <select id="cfg-total-jiangs">
+                <option value="1" selected>1 将（4圈 · 每人至少 4 庄）</option>
+                <option value="2">2 将（8圈 · 每人至少 8 庄）</option>
+                <option value="4">4 将（16圈 · 完整大局）</option>
+                <option value="0">无限局（自由练习）</option>
+              </select>
+            </label>
+
+            <label class="form-row toggle-row">
+              <span>启用 ONNX 神经网络推理（困难/大师）</span>
+              <input type="checkbox" id="cfg-use-onnx" checked />
+            </label>
+
+            <label class="form-row toggle-row">
+              <span>允许吃牌（上家顺子）</span>
+              <input type="checkbox" id="cfg-allow-chi" checked />
+            </label>
+
+            <label class="form-row toggle-row">
+              <span>正花加倍（门风花 = 2 花）</span>
+              <input type="checkbox" id="cfg-seat-flower" />
+            </label>
+
+            <label class="form-row">
+              <span>点炮（冲）最低花数</span>
+              <select id="cfg-min-flowers">
+                <option value="1">1 花冲</option>
+                <option value="2">2 花冲</option>
+                <option value="3" selected>3 花冲（两花自摸三花冲）</option>
+                <option value="4">4 花冲（高门槛）</option>
+              </select>
+            </label>
+
+            <label class="form-row">
+              <span>封顶花数</span>
+              <select id="cfg-max-flowers">
+                <option value="20">20 花封顶</option>
+                <option value="30" selected>30 花封顶</option>
+                <option value="50">50 花封顶</option>
+                <option value="0">不封顶</option>
+              </select>
+            </label>
+          </div>
+          <div class="modal-footer">
+            <button class="ghost-btn" id="btn-cancel-config">返回牌局</button>
+            <button class="primary-btn" id="btn-start-game">开始新局</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settlement / Hu Breakdown Modal -->
+      <div class="modal-backdrop hidden" id="result-modal">
+        <div class="modal-card result-card">
+          <div class="modal-header">
+            <h2 id="result-title">胡牌结算</h2>
+            <p id="result-subtitle"></p>
+          </div>
+          <div class="modal-body" id="result-body"></div>
+          <div class="modal-footer">
+            <button class="ghost-btn" id="btn-result-config">修改规则</button>
+            <button class="primary-btn" id="btn-next-round">再来一局</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
