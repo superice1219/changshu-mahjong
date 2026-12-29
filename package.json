@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "lan": "tsx server/index.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -15,10 +16,13 @@
   },
   "dependencies": {
     "onnxruntime-web": "^1.21.0",
-    "three": "^0.175.0"
+    "three": "^0.175.0",
+    "ws": "^8.23.4"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/three": "^0.175.0",
+    "@types/ws": "^8.18.2",
     "tsx": "^4.19.3",
     "typescript": "^5.8.0",
     "vite": "^6.2.0",

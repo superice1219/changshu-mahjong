@@ -784,3 +784,203 @@ body,
     display: none;
   }
 }
+
+
+/* Player Identity Pill & Auth / LAN Modals */
+.player-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+}
+
+.pill-link-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 224, 138, 0.35);
+  color: var(--gold-bright);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pill-link-btn:hover {
+  background: rgba(255, 224, 138, 0.14);
+}
+
+.ghost-btn.small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.login-card,
+.lan-card {
+  width: min(460px, 94vw);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.auth-tab {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 224, 138, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.auth-tab.active {
+  background: linear-gradient(135deg, rgba(212, 168, 79, 0.28), rgba(212, 168, 79, 0.12));
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  background: #102a27;
+  color: var(--text-main);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 2px rgba(255, 224, 138, 0.18);
+}
+
+.form-tip {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.form-error {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(217, 56, 41, 0.22);
+  border: 1px solid rgba(255, 118, 96, 0.55);
+  color: #ffd5cd;
+  font-size: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.lan-notice {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 224, 138, 0.25);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.lan-notice.warn {
+  background: rgba(217, 130, 41, 0.16);
+  border-color: rgba(255, 196, 96, 0.5);
+  color: #ffe2b3;
+}
+
+.lan-action-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lan-box-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.lan-join-row {
+  display: flex;
+  gap: 8px;
+}
+
+.room-code-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(212, 168, 79, 0.14);
+  border: 1px solid var(--border-gold);
+}
+
+.room-code-banner strong {
+  font-size: 26px;
+  letter-spacing: 6px;
+  color: var(--gold-bright);
+}
+
+.room-phase-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(99, 245, 180, 0.18);
+  color: #9fffe0;
+  border: 1px solid rgba(99, 245, 180, 0.4);
+}
+
+.lan-seats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lan-seat-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lan-seat-card.human {
+  border-color: rgba(255, 224, 138, 0.45);
+  background: rgba(212, 168, 79, 0.1);
+}
+
+.lan-seat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.lan-seat-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.lan-status-dot {
+  font-size: 11px;
+  color: #79f2b8;
+}
+
+.lan-status-dot.offline {
+  color: #ffb870;
+}

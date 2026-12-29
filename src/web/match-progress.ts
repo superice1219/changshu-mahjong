@@ -5,6 +5,8 @@ export const ROUND_WIND_NAMES = ['东风圈', '南风圈', '西风圈', '北风�
 export interface MatchProgressSnapshot {
   /** Total 将 configured (0 = unlimited). 1 将 = 4 圈 = 16 non-continuation dealer turns. */
   totalJiangs: number;
+  /** Random initial dealer chosen on hand 1. */
+  initialDealerId: PlayerId;
   /** Current 将 (1-based). */
   currentJiang: number;
   /** Current 圈 wind (0: 东, 1: 南, 2: 西, 3: 北). */
@@ -55,6 +57,18 @@ export class MatchProgress {
     return (Math.floor(rng() * 4) % 4) as PlayerId;
   }
 
+  public static fromSnapshot(snapshot: MatchProgressSnapshot): MatchProgress {
+    const progress = new MatchProgress(
+      snapshot.totalJiangs,
+      snapshot.initialDealerId ?? snapshot.currentDealerId,
+    );
+    progress.currentDealerId = snapshot.currentDealerId;
+    progress.lianZhuangCount = Math.max(0, Math.floor(snapshot.lianZhuangCount));
+    progress.dealerPassesCompleted = Math.max(0, Math.floor(snapshot.dealerPassesCompleted));
+    progress.handNumber = Math.max(0, Math.floor(snapshot.handNumber));
+    return progress;
+  }
+
   public startNextHand(): MatchProgressSnapshot {
     this.handNumber += 1;
     return this.getSnapshot();
@@ -103,6 +117,7 @@ export class MatchProgress {
 
     return {
       totalJiangs: this.totalJiangs,
+      initialDealerId: this.initialDealerId,
       currentJiang,
       roundWind,
       dealerInRound,
